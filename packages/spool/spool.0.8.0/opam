@@ -1,0 +1,52 @@
+opam-version: "2.0"
+synopsis: "Durable jobs for modern OCaml, backed by Postgres"
+description:
+  "A job is a row written in the transaction that made it owed, claimed by a runner under a lease, run outside any transaction, retried with backoff and finished once, however often it was attempted."
+maintainer: ["Hypha Technologies Ltd <dev@hyphatech.io>"]
+authors: ["Hypha Technologies Ltd"]
+license: "MIT"
+homepage: "https://github.com/hyphatech/spool"
+bug-reports: "https://github.com/hyphatech/spool/issues"
+depends: [
+  "dune" {>= "3.18"}
+  "ocaml" {>= "5.5"}
+  "rowtype" {>= "0.10.0" & < "0.11.0"}
+  "rowtype-postgres" {>= "0.10.0" & < "0.11.0"}
+  "ptime" {>= "1.2.0"}
+  "wiretype" {>= "0.7.0" & < "0.8.0"}
+  "eio" {>= "1.5"}
+  "logs" {>= "0.10.0"}
+  "mtime" {>= "2.1.0"}
+  "timedesc" {>= "3.1.2"}
+  "eio_main" {with-test & >= "1.5"}
+  "alcotest" {with-test & >= "1.9.1"}
+  "hypha-litany" {with-dev-setup & >= "1.3.0" & < "2.0.0"}
+  "merlin" {with-dev-setup & >= "5.6-504"}
+  "ocaml-lsp-server" {with-dev-setup & >= "1.25.0"}
+  "ocamlformat" {with-dev-setup & = "0.29.0"}
+  "odoc" {with-dev-setup & >= "3.2.1"}
+  "rowtype-migrate" {with-dev-setup & >= "0.10.0" & < "0.11.0"}
+  "odoc" {with-doc}
+]
+build: [
+  ["dune" "subst"] {dev}
+  [
+    "dune"
+    "build"
+    "-p"
+    name
+    "-j"
+    jobs
+    "@install"
+    "@runtest" {with-test}
+    "@doc" {with-doc}
+  ]
+]
+dev-repo: "git+https://github.com/hyphatech/spool.git"
+x-maintenance-intent: ["(latest)"]
+x-open-opam: true
+x-commit-hash: "3791bdfbd0e775d9e4b490aab1bf0151d92119fa"
+url {
+  src: "https://github.com/hyphatech/spool/releases/download/0.8.0/spool-0.8.0.tar.gz"
+  checksum: "sha256=6b0f24c591bb378955da57685b120dd30f4e85be7b142e76e6d85adcb54ffffd"
+}
