@@ -1,0 +1,55 @@
+opam-version: "2.0"
+synopsis: "Data contracts for modern OCaml"
+description:
+  "One value describes a JSON shape: it reads a document in one pass with every problem found, writes a value, checks the bounds it states, and prints itself as JSON Schema 2020-12, as Zod and as Melange, so a server, a browser and a model read one contract. Depends on Ptime, Mtime and Uuidm alone."
+maintainer: ["Hypha Technologies Ltd <dev@hyphatech.io>"]
+authors: ["Hypha Technologies Ltd"]
+license: "MIT"
+homepage: "https://github.com/hyphatech/wiretype"
+bug-reports: "https://github.com/hyphatech/wiretype/issues"
+depends: [
+  "dune" {>= "3.18"}
+  "ocaml" {>= "5.5"}
+  "ptime" {>= "1.2.0"}
+  "mtime" {>= "2.1.0"}
+  "uuidm" {>= "0.9.10"}
+  "alcotest" {with-test & >= "1.9.1"}
+  "melange" {with-test & >= "7.0.1-55"}
+  "qcheck-core" {with-test & >= "0.91"}
+  "qcheck-alcotest" {with-test & >= "0.91"}
+  "bechamel" {with-test & >= "0.5.0"}
+  "yojson" {with-test & >= "3.0.0"}
+  "ppx_yojson_conv" {with-test & >= "v0.17.1"}
+  "ppx_yojson_conv_lib" {with-test & >= "v0.17.0"}
+  "jsont" {with-test & >= "0.4.0"}
+  "bytesrw" {with-test & >= "0.4.0"}
+  "toml" {with-test & >= "7.1.0"}
+  "odoc" {with-dev-setup & >= "3.2.1"}
+  "merlin" {with-dev-setup & >= "5.6-504"}
+  "ocaml-lsp-server" {with-dev-setup & >= "1.25.0"}
+  "ocamlformat" {with-dev-setup & = "0.29.0"}
+  "hypha-litany" {with-dev-setup & >= "1.3.0" & < "2.0.0"}
+  "odoc" {with-doc}
+]
+build: [
+  ["dune" "subst"] {dev}
+  [
+    "dune"
+    "build"
+    "-p"
+    name
+    "-j"
+    jobs
+    "@install"
+    "@runtest" {with-test}
+    "@doc" {with-doc}
+  ]
+]
+dev-repo: "git+https://github.com/hyphatech/wiretype.git"
+x-maintenance-intent: ["(latest)"]
+x-open-opam: true
+x-commit-hash: "048cc00f2959b562e4635541dce7772085801f50"
+url {
+  src: "https://github.com/hyphatech/wiretype/releases/download/0.8.0/wiretype-0.8.0.tar.gz"
+  checksum: "sha256=53d51f29a71f312cf5c8d14ade1a4fddd07ba0442ae396b43cf03908beeb8aba"
+}
