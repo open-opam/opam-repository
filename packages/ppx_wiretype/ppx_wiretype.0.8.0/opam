@@ -1,0 +1,44 @@
+opam-version: "2.0"
+synopsis: "[@@deriving wiretype]: a type's wiretype description, derived"
+description:
+  "Writes a type's description from records, enums, tagged unions, polymorphic variants, type parameters and recursive types, with bounds, defaults, docs and examples as attributes. What it writes is wiretype's public combinators."
+maintainer: ["Hypha Technologies Ltd <dev@hyphatech.io>"]
+authors: ["Hypha Technologies Ltd"]
+license: "MIT"
+homepage: "https://github.com/hyphatech/wiretype"
+bug-reports: "https://github.com/hyphatech/wiretype/issues"
+depends: [
+  "dune" {>= "3.18"}
+  "ocaml" {>= "5.5"}
+  "wiretype" {= version}
+  "ppxlib" {>= "0.38.0"}
+  "ptime" {with-test & >= "1.2.0"}
+  "mtime" {with-test & >= "2.1.0"}
+  "uuidm" {with-test & >= "0.9.10"}
+  "alcotest" {with-test & >= "1.9.1"}
+  "qcheck-core" {with-test & >= "0.91"}
+  "qcheck-alcotest" {with-test & >= "0.91"}
+  "odoc" {with-doc}
+]
+build: [
+  ["dune" "subst"] {dev}
+  [
+    "dune"
+    "build"
+    "-p"
+    name
+    "-j"
+    jobs
+    "@install"
+    "@runtest" {with-test}
+    "@doc" {with-doc}
+  ]
+]
+dev-repo: "git+https://github.com/hyphatech/wiretype.git"
+x-maintenance-intent: ["(latest)"]
+x-open-opam: true
+x-commit-hash: "048cc00f2959b562e4635541dce7772085801f50"
+url {
+  src: "https://github.com/hyphatech/wiretype/releases/download/0.8.0/wiretype-0.8.0.tar.gz"
+  checksum: "sha256=53d51f29a71f312cf5c8d14ade1a4fddd07ba0442ae396b43cf03908beeb8aba"
+}
