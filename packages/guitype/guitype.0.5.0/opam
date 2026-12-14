@@ -1,0 +1,50 @@
+opam-version: "2.0"
+synopsis: "Desktop programs in OCaml, on the system's own controls"
+description: "Native, reactive programs for Haiku and air/OS."
+maintainer: ["Sente"]
+authors: ["Sente"]
+license: "MIT"
+homepage: "https://github.com/sente-os/guitype"
+bug-reports: "https://github.com/sente-os/guitype/issues"
+depends: [
+  "dune" {>= "3.19"}
+  "ocaml" {>= "5.5"}
+  "eio" {>= "1.5"}
+  "mtime" {>= "2.1.0"}
+  "ptime" {>= "1.2.0"}
+  "logs" {>= "0.7.0"}
+  "eio_main" {>= "1.5"}
+  "mlx" {>= "0.12"}
+  "ppx_guitype" {= version}
+  "alcotest" {with-test & >= "1.9.1"}
+  "qcheck-core" {with-test & >= "0.91"}
+  "qcheck-alcotest" {with-test & >= "0.91"}
+  "ocaml-lsp-server" {with-dev-setup & >= "1.25.0"}
+  "ocamlmerlin-mlx" {with-dev-setup & >= "0.12"}
+  "ocamlformat" {with-dev-setup & = "0.29.0"}
+  "ocamlformat-mlx" {with-dev-setup & = "0.29.0.1"}
+  "hypha-litany" {with-dev-setup & >= "1.6.0" & < "2.0.0"}
+  "odoc" {with-doc}
+]
+build: [
+  ["dune" "subst"] {dev}
+  [
+    "dune"
+    "build"
+    "-p"
+    name
+    "-j"
+    jobs
+    "@install"
+    "@runtest" {with-test}
+    "@doc" {with-doc}
+  ]
+]
+dev-repo: "git+https://github.com/sente-os/guitype.git"
+x-maintenance-intent: ["(latest)"]
+x-open-opam: true
+x-commit-hash: "a57615df0d4c31a05bad645da802bc98cde1227e"
+url {
+  src: "https://github.com/sente-os/guitype/releases/download/0.5.0/guitype-0.5.0.tar.gz"
+  checksum: "sha256=8236e2246d8afbdccb90599d2bdbbece05bdcb3b0f0e077b620de166521c18a8"
+}
