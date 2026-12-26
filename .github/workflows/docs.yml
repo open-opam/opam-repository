@@ -39,6 +39,9 @@ jobs:
       # restored from a cache, which a job running package code could have
       # written.
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq opam
+      # After a fetch git tidies a repository in the background, and its lock
+      # went while opam copied the registry, which stopped the build.
+      - run: git config --global maintenance.auto false
       - run: opam init --bare --disable-sandboxing --no-setup -y
       - uses: oven-sh/setup-bun@v2
         with:
